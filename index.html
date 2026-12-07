@@ -229,7 +229,7 @@ ul{margin:0;padding:0;list-style:none}
 <span style="font-size: 15px; font-weight: 600">Contact</span>
 <ul style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; color: #585854">
 <li>Email: <a href="mailto:ahmed@drafts9.com" style="color: #1b1b18">ahmed@drafts9.com</a></li>
-<li>Phone: <a href="tel:+16282019299" style="color: #1b1b18">+1 (628) 201-9299</a></li>
+<li>Phone: <button type="button" id="copy-phone" data-phone="+1 (628) 201-9299" aria-label="Copy phone number +1 (628) 201-9299" style="all: unset; cursor: pointer; color: #1b1b18; text-decoration: underline dotted #a7a7a0; text-underline-offset: 4px">+1 (628) 201-9299</button></li>
 <li>LinkedIn: <a href="https://www.linkedin.com/in/uihssn/" target="_blank" rel="noopener" style="color: #1b1b18">linkedin.com/in/uihssn</a></li>
 </ul>
 </div>
@@ -245,5 +245,42 @@ ul{margin:0;padding:0;list-style:none}
 </footer>
 
 </div>
+<div id="toast" role="status" aria-live="polite" style="position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 52px; background: #0b0b0a; color: #fdfdf7; font-family: Geist, system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; box-shadow: 0 10px 24px rgba(0,0,0,0.18); transition: opacity .2s ease, transform .2s ease; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #d9ff80"></span><span id="toast-text">Phone number copied</span></div>
+<script>
+(function () {
+  var btn = document.getElementById('copy-phone');
+  var toast = document.getElementById('toast');
+  var text = document.getElementById('toast-text');
+  var timer;
+  function show(msg) {
+    text.textContent = msg;
+    toast.style.opacity = '1';
+    toast.style.transform = 'translate(-50%, 0)';
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translate(-50%, 20px)';
+    }, 2000);
+  }
+  function fallbackCopy(value) {
+    var ta = document.createElement('textarea');
+    ta.value = value; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  btn.addEventListener('click', function () {
+    var value = btn.getAttribute('data-phone');
+    var copied = fallbackCopy(value);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(value).catch(function () {});
+      copied = true;
+    }
+    show(copied ? 'Phone number copied' : value);
+  });
+})();
+</script>
 </body>
 </html>
