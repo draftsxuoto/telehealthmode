@@ -33,7 +33,7 @@ ul{margin:0;padding:0;list-style:none}
 .blk:hover{background:#2a2a28;color:#fdfdf7}
 .lead{background-image:radial-gradient(circle,#a7a7a0 1px,rgba(0,0,0,0) 1.5px);background-size:6px 100%;background-position:0 60%;height:14px;flex-grow:1;min-width:24px}
 </style>
-<style>html{scroll-behavior:smooth}@media (max-width: 640px){.copyright{text-align:center !important}}</style>
+<style>html{scroll-behavior:smooth}.made-by{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid #d0d0ca;border-radius:9999px;background:#fdfdf7;color:#585854;text-decoration:none;transition:border-color .15s ease-in,box-shadow .15s ease-in,transform .1s ease-in}.made-by:hover{color:#585854;border-color:#2463eb;transform:translateY(-1px);box-shadow:0 4px 7px rgba(36,99,235,.18)}.made-by-heart{width:26px;height:26px;border-radius:9999px;background:rgba(217,255,128,.85);display:inline-flex;align-items:center;justify-content:center;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}.made-by:hover .made-by-heart{transform:scale(1.12)}.made-by-text{font-size:14px;font-weight:500;letter-spacing:-.02em}.made-by-name{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:18px;letter-spacing:-.01em;color:#1b1b18;line-height:1}.made-by-arrow{color:#a7a7a0;transition:color .15s ease-in,transform .15s ease-in}.made-by:hover .made-by-arrow{color:#2463eb;transform:translate(2px,-2px)}@media (max-width: 640px){.footer-bottom{flex-direction:column;justify-content:center;text-align:center}}</style>
 </head>
 <body>
 <div style="font-family: Geist, system-ui, Arial, sans-serif; color: #1b1b18; background: #fdfdf7; font-size: 19px; line-height: 1.5; letter-spacing: -0.02em; -webkit-font-smoothing: antialiased">
@@ -240,7 +240,15 @@ ul{margin:0;padding:0;list-style:none}
 <p style="margin: 0; max-width: 1000px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1.12; letter-spacing: -0.02em; color: #1b1b18">You bring the <span style="background: linear-gradient(transparent 58%, rgba(217,255,128,0.9) 58%, rgba(217,255,128,0.9) 92%, transparent 92%); padding: 0 4px">growth strategy</span>.<br>We keep the <em style="font-style: italic; color: #2463eb">creative pipeline</em> moving.</p>
 </div>
 
-<p class="copyright" style="margin: 0; font-size: 14px; color: #a7a7a0; text-align: right">© 2026 Telehealth Mode. All rights reserved.</p>
+<div class="footer-bottom" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: #a7a7a0">
+<a class="made-by" href="https://drafts9.com" target="_blank" rel="noopener" aria-label="Made with love by Drafts9 (opens drafts9.com)">
+<span class="made-by-heart" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.8 4.5 6.6 4.5c2.3 0 3.9 1.3 5.4 3.2 1.5-1.9 3.1-3.2 5.4-3.2 3.8 0 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21z" fill="#2463eb"/></svg></span>
+<span class="made-by-text">Made with love by</span>
+<span class="made-by-name">Drafts9</span>
+<svg class="made-by-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+</a>
+<p class="copyright" style="margin: 0">© 2026 Telehealth Mode. All rights reserved.</p>
+</div>
 </div>
 </footer>
 
